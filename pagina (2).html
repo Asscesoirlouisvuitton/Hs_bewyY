@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hs_bewy - Abonnementen</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-2: #11141b;
+      --card: rgba(255, 255, 255, 0.04);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #f2f4f8;
+      --muted: #9aa3b2;
+      --accent: #7c5cff;
+      --accent-2: #00d4b4;
+      --ok: #2ecc71;
+      --err: #ff6b6b;
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(1000px 600px at 10% -10%, rgba(124, 92, 255, 0.18), transparent 60%),
+        radial-gradient(800px 500px at 110% 10%, rgba(0, 212, 180, 0.14), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 13, 18, 0.7);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.3rem;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    .logo span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.6rem;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 6rem 0 4.5rem;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--accent-2);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 2.2rem;
+      font-size: 1.05rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.85rem 1.8rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-family: inherit;
+      box-shadow: 0 10px 30px rgba(124, 92, 255, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(124, 92, 255, 0.4);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-ghost {
+      padding: 0.55rem 1.1rem;
+      font-size: 0.88rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      box-shadow: none;
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: none;
+    }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      color: var(--err);
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+      border-radius: 8px;
+    }
+
+    .btn-remove:hover {
+      background: rgba(255, 107, 107, 0.12);
+    }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.8rem;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* Product cards */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.25s, border-color 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(124, 92, 255, 0.45);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-head h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .app-icon {
+      flex: 0 0 auto;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .app-icon img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: -0.5px;
+      text-align: center;
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 1.2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .features li {
+      padding: 0.2rem 0 0.2rem 1.4rem;
+      position: relative;
+    }
+
+    .features li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+
+    .plan-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.7rem 0;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .plan-row .period {
+      color: var(--muted);
+    }
+
+    .plan-row .right {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .plan-row .price {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .plan-row .price.on-request {
+      font-size: 0.95rem;
+      color: var(--accent-2);
+    }
+
+    /* Order form */
+    .order-wrap {
+      max-width: 580px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 2.4rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label,
+    .label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: var(--bg-2);
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.25);
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .privacy {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0.2rem 0 1rem;
+    }
+
+    .cart {
+      list-style: none;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      background: var(--bg-2);
+      padding: 0.4rem 0;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.93rem;
+    }
+
+    .cart-item + .cart-item {
+      border-top: 1px solid var(--card-border);
+    }
+
+    .cart-empty {
+      padding: 0.7rem 0.9rem;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .cart-total {
+      margin-top: 0.6rem;
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .order-wrap .btn {
+      width: 100%;
+      margin-top: 0.4rem;
+    }
+
+    #status {
+      margin-top: 1.2rem;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.95rem;
+    }
+
+    #status.success {
+      display: block;
+      background: rgba(46, 204, 113, 0.12);
+      color: var(--ok);
+    }
+
+    #status.error {
+      display: block;
+      background: rgba(255, 107, 107, 0.12);
+      color: var(--err);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 3rem 0 2.2rem;
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      text-align: center;
+    }
+
+    .footer-name {
+      font-weight: 800;
+      font-size: 1.3rem;
+    }
+
+    .footer-name span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .socials {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .social-link svg {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+    }
+
+    .copy {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 680px) {
+      .nav {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .hero {
+        padding: 4.5rem 0 3.5rem;
+      }
+
+      .order-wrap {
+        padding: 1.6rem;
+      }
+
+      .card {
+        padding: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo">Hs_<span>bewy</span></a>
+      <ul>
+        <li><a href="#prijzen">Prijzen</a></li>
+        <li><a href="#bestellen">Bestellen</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="container">
+        <span class="eyebrow">Snel geleverd · Veilig bestellen</span>
+        <h1>Premium abonnementen voor <span class="grad">de hele familie</span></h1>
+        <p>Kies je abonnementen, vul je Snapchat, Gmail en telefoonnummer in en wij nemen snel contact met je op. Betalen doe je daarna per bankoverschrijving, na afspraak.</p>
+        <a href="#prijzen" class="btn">Bekijk de prijzen</a>
+      </div>
+    </div>
+
+    <section id="prijzen" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="section-title">
+          <h2>Prijslijst</h2>
+          <p>Alle prijzen in euro</p>
+        </div>
+        <div class="plans-grid" id="plans-grid"></div>
+      </div>
+    </section>
+
+    <section id="bestellen" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-title">
+          <h2>Bestel je abonnement</h2>
+          <p>Vul je gegevens in en kies je producten. Wij nemen daarna contact met je op.</p>
+        </div>
+
+        <form class="order-wrap" id="order-form" novalidate>
+          <div class="form-group">
+            <label for="snapchat">Snapchat-gebruikersnaam</label>
+            <input type="text" id="snapchat" name="snapchat" placeholder="bijv. jouwnaam" maxlength="30" autocomplete="off" required>
+            <div class="hint">Zonder @</div>
+          </div>
+
+          <div class="form-group">
+            <label for="gmail">Gmail-adres</label>
+            <input type="email" id="gmail" name="gmail" placeholder="jouwnaam@gmail.com" maxlength="40" autocomplete="email" required>
+            <div class="hint">Moet een geldig adres zijn dat eindigt op @gmail.com</div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Telefoonnummer</label>
+            <input type="tel" id="phone" name="phone" placeholder="+31612345678" maxlength="20" autocomplete="tel" inputmode="tel" required>
+            <div class="hint">Begin met +31 (Nederland) of +32 (België), bijvoorbeeld +31612345678. Dus niet met 06 of 0.</div>
+          </div>
+
+          <div class="form-group">
+            <span class="label" id="cart-label">Je bestelling</span>
+            <ul class="cart" id="cart" aria-labelledby="cart-label"></ul>
+            <div class="cart-total" id="cart-total"></div>
+            <div class="hint">Klik bij een product op "Toevoegen" om het aan je bestelling toe te voegen.</div>
+          </div>
+
+          <p class="privacy">Je Snapchat-gebruikersnaam, Gmail-adres en telefoonnummer gebruiken we alleen om je bestelling te verwerken en contact met je op te nemen.</p>
+
+          <button type="submit" class="btn">Verstuur bestelling</button>
+
+          <div id="status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-inner">
+      <div class="footer-name">Hs_<span>bewy</span></div>
+
+      <div class="socials">
+        <a class="social-link" href="https://www.snapchat.com/add/Hs_bewy" target="_blank" rel="noopener">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#fffc00"/>
+            <path fill="#000" d="M32 12c-7 0-11 5-11 11v5c-2 1-4 2-4 3 3 1 5 2 7 3-2 2-4 3-7 4 3 2 7 2 9 2 1 2 2 3 6 3s5-1 6-3c2 0 6 0 9-2-3-1-5-2-7-4 2-1 4-2 7-3 0-1-2-2-4-3v-5c0-6-4-11-11-11z"/>
+          </svg>
+          Snapchat: @Hs_bewy
+        </a>
+
+        <a class="social-link" href="https://www.instagram.com/Hs_bewy" target="_blank" rel="noopener">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="ig" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#feda75"/>
+                <stop offset="0.3" stop-color="#fa7e1e"/>
+                <stop offset="0.6" stop-color="#d62976"/>
+                <stop offset="1" stop-color="#4f5bd5"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="16" fill="url(#ig)"/>
+            <rect x="16" y="16" width="32" height="32" rx="9" fill="none" stroke="#fff" stroke-width="4"/>
+            <circle cx="32" cy="32" r="8" fill="none" stroke="#fff" stroke-width="4"/>
+            <circle cx="42" cy="22" r="2.5" fill="#fff"/>
+          </svg>
+          Instagram: @Hs_bewy
+        </a>
+      </div>
+
+      <p class="copy">&copy; 2026 Hs_bewy. Alle rechten voorbehouden.</p>
+    </div>
+  </footer>
+
+  <script>
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1586084447185543370/T7_0GGv1XKagykKo3zoxqQcGoQ1r2fq8fLbMOG_onmI_UQDQNyM4eqjG9KcsMb1iJEXC";
+
+    const PRODUCTS = [
+      {
+        name: "Canva Pro",
+        slug: "canva",
+        color: "00C4CC",
+        badge: { text: "Cv", bg: "linear-gradient(135deg,#00c4cc,#7d2ae8)", fg: "#fff" },
+        features: ["3 jaar toegang", "Pro templates", "Magic Resize & meer"],
+        plans: [{ label: "3 jaar", price: 17.99 }]
+      },
+      {
+        name: "Apple TV",
+        slug: "appletv",
+        color: "FFFFFF",
+        badge: { text: "tv", bg: "#1c1c1e", fg: "#fff" },
+        features: ["1 jaar toegang", "Volledige toegang"],
+        plans: [{ label: "1 jaar", price: 10.99 }]
+      },
+      {
+        name: "NordVPN",
+        slug: "nordvpn",
+        color: "4687FF",
+        badge: { text: "N", bg: "linear-gradient(135deg,#4687ff,#0e3fa8)", fg: "#fff" },
+        features: ["1 jaar toegang", "6.000+ servers", "Tot 10 apparaten"],
+        plans: [{ label: "1 jaar", price: 27.99 }]
+      },
+      {
+        name: "Max",
+        slug: "max",
+        color: "002BE0",
+        badge: { text: "max", bg: "linear-gradient(135deg,#002be0,#6b1fd6)", fg: "#fff" },
+        features: ["1 jaar toegang", "HBO & Warner Bros.", "Tot 4K"],
+        plans: [{ label: "1 jaar", price: 22.99 }]
+      },
+      {
+        name: "Crunchyroll",
+        slug: "crunchyroll",
+        color: "F47521",
+        badge: { text: "CR", bg: "#f47521", fg: "#fff" },
+        features: ["Mega Fan", "Ad-free anime", "Private slot"],
+        plans: [{ label: "1 jaar", price: 17.99 }]
+      },
+      {
+        name: "Prime Video",
+        slug: "primevideo",
+        color: "00A8E1",
+        badge: { text: "pv", bg: "linear-gradient(135deg,#00a8e1,#0a5f8f)", fg: "#fff" },
+        features: ["Films & series"],
+        plans: [
+          { label: "6 maanden", price: 20.99 },
+          { label: "1 jaar", price: 9.99 }
+        ]
+      },
+      {
+        name: "UFC",
+        slug: "ufc",
+        color: "D20A0A",
+        badge: { text: "UFC", bg: "#d20a0a", fg: "#fff" },
+        features: ["Live events"],
+        plans: [
+          { label: "1 jaar", price: 22.99 },
+          { label: "1 jaar + Paramount+", price: 32.99 }
+        ]
+      },
+      {
+        name: "Disney+",
+        slug: "disneyplus",
+        color: "0063E5",
+        badge: { text: "D+", bg: "linear-gradient(135deg,#0063e5,#00103d)", fg: "#fff" },
+        features: [
+          "1 jaar toegang",
+          "Disney, Pixar, Marvel, Star Wars & National Geographic"
+        ],
+        plans: [{ label: "1 jaar", price: 20.99 }]
+      },
+      {
+        name: "CapCut Pro",
+        slug: "capcut",
+        color: "FFFFFF",
+        badge: { text: "CC", bg: "#111", fg: "#fff" },
+        features: [
+          "1 jaar toegang",
+          "Pro tools, effecten & cloud",
+          "Zonder watermerk",
+          "E-mail & wachtwoord aanpasbaar",
+          "Direct geleverd met instructies"
+        ],
+        plans: [{ label: "1 jaar", price: null }]
+      },
+      {
+        name: "ChatGPT Go",
+        slug: "openai",
+        color: "10A37F",
+        badge: { text: "GPT", bg: "#10a37f", fg: "#fff" },
+        features: ["12 maanden toegang", "Op je eigen account", "Directe activatielink", "Support bij problemen"],
+        plans: [{ label: "12 maanden", price: 32.99 }]
+      },
+      {
+        name: "Netflix",
+        slug: "netflix",
+        color: "E50914",
+        badge: { text: "N", bg: "#e50914", fg: "#fff" },
+        features: [],
+        plans: [
+          { label: "1 maand", price: 8 },
+          { label: "6 maanden", price: 23 },
+          { label: "1 jaar", price: 43 }
+        ]
+      },
+      {
+        name: "Spotify",
+        slug: "spotify",
+        color: "1DB954",
+        badge: { text: "Sp", bg: "#1db954", fg: "#000" },
+        features: [],
+        plans: [
+          { label: "1 maand", price: 9 },
+          { label: "3 maanden", price: 19 },
+          { label: "1 jaar", price: 34.99 }
+        ]
+      },
+      {
+        name: "YouTube Premium",
+        slug: "youtube",
+        color: "FF0000",
+        badge: { text: "YT", bg: "#ff0000", fg: "#fff" },
+        features: [],
+        plans: [{ label: "1 maand", price: 12 }]
+      }
+    ];
+
+    const eur = (n) => "€" + n.toFixed(2).replace(".", ",");
+
+    const planValue = (product, plan) =>
+      plan.price === null
+        ? `${product.name} - ${plan.label} (prijs op aanvraag)`
+        : `${product.name} - ${plan.label} (${eur(plan.price)})`;
+
+    const grid = document.getElementById("plans-grid");
+    const form = document.getElementById("order-form");
+    const statusEl = document.getElementById("status");
+    const cartEl = document.getElementById("cart");
+    const cartTotalEl = document.getElementById("cart-total");
+    const cart = [];
+
+    function makeBadge(product) {
+      const badge = document.createElement("span");
+      badge.className = "logo-badge";
+      badge.style.background = product.badge.bg;
+      badge.style.color = product.badge.fg;
+      badge.textContent = product.badge.text;
+      return badge;
+    }
+
+    function makeIcon(product) {
+      const box = document.createElement("span");
+      box.className = "app-icon";
+
+      const img = document.createElement("img");
+      img.src = `https://cdn.simpleicons.org/${product.slug}/${product.color}`;
+      img.alt = `${product.name} logo`;
+      img.width = 28;
+      img.height = 28;
+      img.loading = "lazy";
+      img.addEventListener("error", () => {
+        box.replaceChildren(makeBadge(product));
+      });
+
+      box.appendChild(img);
+      return box;
+    }
+
+    function renderCart() {
+      cartEl.replaceChildren();
+
+      if (cart.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "cart-empty";
+        empty.textContent = "Nog niets gekozen.";
+        cartEl.appendChild(empty);
+        cartTotalEl.textContent = "";
+        return;
+      }
+
+      cart.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.className = "cart-item";
+
+        const text = document.createElement("span");
+        text.textContent = item.value;
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "btn-remove";
+        remove.setAttribute("aria-label", `Verwijder ${item.value}`);
+        remove.textContent = "×";
+        remove.addEventListener("click", () => {
+          cart.splice(index, 1);
+          renderCart();
+        });
+
+        li.append(text, remove);
+        cartEl.appendChild(li);
+      });
+
+      const total = cart.reduce((sum, item) => sum + (item.price ?? 0), 0);
+      const hasOnRequest = cart.some((item) => item.price === null);
+      cartTotalEl.textContent =
+        `Totaal (indicatief): ${eur(total)}` + (hasOnRequest ? " + prijs op aanvraag" : "");
+    }
+
+    function addToCart(product, plan) {
+      const value = planValue(product, plan);
+
+      if (cart.some((item) => item.value === value)) {
+        showStatus("Dit product staat al in je bestelling.", "error");
+        return;
+      }
+
+      cart.push({ value, price: plan.price });
+      statusEl.className = "";
+      renderCart();
+      document.getElementById("bestellen").scrollIntoView({ behavior: "smooth" });
+      form.snapchat.focus({ preventScroll: true });
+    }
+
+    PRODUCTS.forEach((product) => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const head = document.createElement("div");
+      head.className = "card-head";
+
+      const title = document.createElement("h3");
+      title.textContent = product.name;
+
+      head.append(makeIcon(product), title);
+      card.appendChild(head);
+
+      if (product.features.length) {
+        const ul = document.createElement("ul");
+        ul.className = "features";
+        product.features.forEach((f) => {
+          const li = document.createElement("li");
+          li.textContent = f;
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+      }
+
+      product.plans.forEach((plan) => {
+        const row = document.createElement("div");
+        row.className = "plan-row";
+
+        const period = document.createElement("span");
+        period.className = "period";
+        period.textContent = plan.label;
+
+        const right = document.createElement("span");
+        right.className = "right";
+
+        const price = document.createElement("span");
+        const isRequest = plan.price === null;
+        price.className = "price" + (isRequest ? " on-request" : "");
+        price.textContent = isRequest ? "Prijs op aanvraag" : eur(plan.price);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn btn-ghost";
+        button.textContent = "Toevoegen";
+        button.addEventListener("click", () => addToCart(product, plan));
+
+        right.append(price, button);
+        row.append(period, right);
+        card.appendChild(row);
+      });
+
+      grid.appendChild(card);
+    });
+
+    renderCart();
+
+    function showStatus(message, type) {
+      statusEl.textContent = message;
+      statusEl.className = type;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const snapchat = form.snapchat.value.trim();
+      const gmail = form.gmail.value.trim();
+      const phone = form.phone.value.replace(/[\s-]/g, "");
+
+      if (!snapchat) {
+        showStatus("Vul je Snapchat-gebruikersnaam in.", "error");
+        return;
+      }
+
+      if (!/^[A-Za-z0-9._-]{3,30}$/.test(snapchat)) {
+        showStatus("Je Snapchat-gebruikersnaam bevat ongeldige tekens.", "error");
+        return;
+      }
+
+      if (!/^[a-z0-9][a-z0-9.]{4,28}[a-z0-9]@gmail\.com$/i.test(gmail) || gmail.includes("..")) {
+        showStatus("Vul een geldig Gmail-adres in dat eindigt op @gmail.com.", "error");
+        return;
+      }
+
+      if (!/^\+(31[1-9]\d{8}|32[1-9]\d{7,8})$/.test(phone)) {
+        showStatus("Vul een geldig telefoonnummer in dat begint met +31 of +32, bijvoorbeeld +31612345678.", "error");
+        return;
+      }
+
+      if (cart.length === 0) {
+        showStatus("Voeg minstens één product toe aan je bestelling.", "error");
+        return;
+      }
+
+      if (WEBHOOK_URL.startsWith("VERVANG")) {
+        showStatus("De bestelling kan nu niet worden verstuurd. Probeer het later opnieuw.", "error");
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + (item.price ?? 0), 0);
+      const hasOnRequest = cart.some((item) => item.price === null);
+      const totalText = eur(total) + (hasOnRequest ? " + prijs op aanvraag" : "");
+
+      const payload = {
+        username: "Bestelbot",
+        embeds: [{
+          title: "Nieuwe bestelling",
+          color: 0x7c5cff,
+          fields: [
+            { name: "Snapchat", value: snapchat, inline: true },
+            { name: "Gmail", value: gmail, inline: true },
+            { name: "Telefoon", value: phone, inline: true },
+            { name: "Producten", value: cart.map((item) => "• " + item.value).join("\n"), inline: false },
+            { name: "Totaal (indicatief)", value: totalText, inline: true }
+          ],
+          timestamp: new Date().toISOString()
+        }]
+      };
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error("HTTP " + res.status);
+        }
+
+        form.reset();
+        cart.length = 0;
+        renderCart();
+        showStatus("Bedankt! Je bestelling is verstuurd. We nemen snel contact met je op via Snapchat.", "success");
+      } catch (err) {
+        showStatus("Er ging iets mis. Probeer het later opnieuw of stuur ons een bericht op Snapchat.", "error");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
